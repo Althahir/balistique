@@ -98,6 +98,5 @@ class Tir:
     def __repr__(self) -> str:
         """Représentation technique, utile au débogage."""
         return (
-            f"Tir(angle={self.angle!r}, "
-            f"vitesse_initiale={self.vitesse_initiale!r})"
+            f"Tir(angle={self.angle!r}, " f"vitesse_initiale={self.vitesse_initiale!r})"
         )

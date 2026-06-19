@@ -62,9 +62,7 @@ class InterfaceConsole:
         angle = self._saisir_float(
             "  Angle de tir (degrés, 0 à 90) : ", mini=0, maxi=90
         )
-        vitesse = self._saisir_float(
-            "  Vitesse initiale (m/s, > 0)   : ", mini_exclu=0
-        )
+        vitesse = self._saisir_float("  Vitesse initiale (m/s, > 0)   : ", mini_exclu=0)
         return Tir(angle, vitesse)
 
     def afficher_resultats(self, tir: Tir) -> None:
@@ -130,7 +128,9 @@ class InterfaceConsole:
         except OSError as erreur:
             print(f"\n  ⚠️  Erreur d'écriture : {erreur}\n")
             return
-        print(f"\n  ✅ {len(self.simulateur)} tir(s) sauvegardé(s) dans « {chemin} ».\n")
+        print(
+            f"\n  ✅ {len(self.simulateur)} tir(s) sauvegardé(s) dans « {chemin} ».\n"
+        )
 
     def _charger(self) -> None:
         """Charge des tirs depuis un fichier CSV ou JSON."""
