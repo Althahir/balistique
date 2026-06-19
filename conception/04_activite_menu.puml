@@ -1,0 +1,43 @@
+@startuml activite_menu
+' ====================================================================
+'  Axe DYNAMIQUE - Diagramme d'activite
+'  Boucle du menu principal
+' ====================================================================
+
+start
+
+:Afficher le menu principal;
+
+repeat
+    :Lire le choix de l'utilisateur;
+
+    switch (Choix ?)
+    case (Effectuer un tir)
+        :Saisir angle et vitesse;
+        if (Saisie valide ?) then (oui)
+            :Creer le Tir;
+            :Calculer (portee, temps, hauteur);
+            :Ajouter au Simulateur;
+            :Afficher les resultats;
+        else (non)
+            :Afficher un message d'erreur;
+        endif
+    case (Comparer les tirs)
+        :Afficher le tableau comparatif;
+        :Mettre en evidence le meilleur tir;
+    case (Sauvegarder)
+        :Choisir le format (CSV / JSON);
+        :Ecrire le fichier;
+    case (Charger)
+        :Choisir le fichier;
+        :Lire et reconstruire les tirs;
+    case (Quitter)
+        :Preparer la sortie;
+    endswitch
+
+repeat while (Choix != Quitter ?) is (oui)
+->non;
+
+stop
+
+@enduml

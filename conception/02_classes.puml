@@ -1,0 +1,59 @@
+@startuml classes
+' ====================================================================
+'  Axe STATIQUE - Diagramme de classes
+'  Simulateur balistique (perimetre "base")
+' ====================================================================
+
+skinparam classAttributeIconSize 0
+hide circle
+
+class Tir {
+    - angle : float
+    - vitesse_initiale : float
+    - portee : float
+    - temps_vol : float
+    - hauteur_max : float
+    --
+    + __init__(angle : float, vitesse_initiale : float)
+    + calculer(gravite : float) : void
+    + to_dict() : dict
+    + {static} from_dict(donnees : dict) : Tir
+    + __str__() : str
+}
+
+class Simulateur {
+    - tirs : list<Tir>
+    - gravite : float
+    --
+    + __init__(gravite : float = 9.81)
+    + ajouter_tir(tir : Tir) : void
+    + comparer() : list<Tir>
+    + meilleur_tir() : Tir
+    + vider() : void
+}
+
+class GestionnaireFichier {
+    + {static} sauvegarder_csv(tirs : list<Tir>, chemin : str) : void
+    + {static} sauvegarder_json(tirs : list<Tir>, chemin : str) : void
+    + {static} charger_csv(chemin : str) : list<Tir>
+    + {static} charger_json(chemin : str) : list<Tir>
+}
+
+class InterfaceConsole {
+    - simulateur : Simulateur
+    --
+    + __init__(simulateur : Simulateur)
+    + executer() : void
+    + afficher_menu() : str
+    + saisir_tir() : Tir
+    + afficher_resultats(tir : Tir) : void
+    + afficher_comparaison() : void
+}
+
+' --- Relations ---
+Simulateur "1" o-- "0..*" Tir : contient >
+InterfaceConsole "1" *-- "1" Simulateur : pilote >
+InterfaceConsole ..> GestionnaireFichier : utilise >
+GestionnaireFichier ..> Tir : cree / serialise >
+
+@enduml

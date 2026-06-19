@@ -1,0 +1,44 @@
+@startuml sequence_tir
+' ====================================================================
+'  Axe DYNAMIQUE - Diagramme de sequence
+'  Scenario : "Effectuer un tir"
+' ====================================================================
+
+actor Utilisateur as U
+participant "ui : InterfaceConsole" as UI
+participant "sim : Simulateur" as SIM
+participant "tir : Tir" as TIR
+
+U -> UI : choisit "Effectuer un tir"
+activate UI
+
+UI -> U : demande angle et vitesse
+U --> UI : saisit angle, vitesse
+
+UI -> TIR : new Tir(angle, vitesse)
+activate TIR
+TIR --> UI : tir
+deactivate TIR
+
+UI -> TIR : calculer(gravite)
+activate TIR
+TIR -> TIR : portee = v^2 * sin(2a) / g
+TIR -> TIR : temps_vol = 2v * sin(a) / g
+TIR -> TIR : hauteur_max = v^2 * sin(a)^2 / (2g)
+TIR --> UI : (resultats calcules)
+deactivate TIR
+
+UI -> SIM : ajouter_tir(tir)
+activate SIM
+SIM --> UI : ok
+deactivate SIM
+
+UI -> TIR : __str__()
+activate TIR
+TIR --> UI : texte resultats
+deactivate TIR
+
+UI -> U : affiche portee, temps de vol, hauteur max
+deactivate UI
+
+@enduml

@@ -1,0 +1,35 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.Python
+
+# ---- Tests / couverture ----
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ---- IDE / editeurs ----
+.vscode/
+.idea/
+*.swp
+
+# ---- OS ----
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- Conception : SVG intermediaires (on versionne .puml et .pdf) ----
+conception/*.svg
+
+# ---- Sorties du simulateur (resultats generes) ----
+*.log
+resultats/

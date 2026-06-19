@@ -1,0 +1,12 @@
+# Normalisation des fins de ligne pour les sources texte
+*.py    text eol=lf
+*.puml  text eol=lf
+*.md    text eol=lf
+*.csv   text
+*.json  text
+
+# Fichiers binaires : aucune conversion de fins de ligne
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jar   binary
