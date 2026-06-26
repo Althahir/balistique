@@ -10,6 +10,7 @@ et calcul de sa portée en fonction de l'angle et de la vitesse initiale
 - Calcul de la **portée**, du **temps de vol** et de la **hauteur maximale**
 - Affichage des résultats
 - Simulation de plusieurs tirs et **comparaison** de leurs performances
+- **Statistiques** sur les tirs (portée moyenne, minimale, maximale, écart-type)
 - **Sauvegarde / chargement** des tirs aux formats **CSV** et **JSON**
 - **Interface graphique** (PyQt6) : curseurs interactifs (angle, vitesse) avec
   **aperçu en temps réel**, tracé et comparaison des trajectoires, **cible** et

@@ -50,6 +50,48 @@ def test_vider():
     assert len(simulateur) == 0
 
 
+def test_statistiques_vide():
+    simulateur = Simulateur()
+    stats = simulateur.statistiques()
+    assert stats == {
+        "nombre": 0,
+        "moyenne": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "ecart_type": 0.0,
+    }
+
+
+def test_statistiques_un_tir():
+    simulateur = Simulateur()
+    tir = _tir(45, 20)
+    simulateur.ajouter_tir(tir)
+    stats = simulateur.statistiques()
+    assert stats["nombre"] == 1
+    assert stats["moyenne"] == pytest.approx(tir.portee)
+    assert stats["minimum"] == pytest.approx(tir.portee)
+    assert stats["maximum"] == pytest.approx(tir.portee)
+    # Un seul tir : aucune dispersion.
+    assert stats["ecart_type"] == pytest.approx(0.0)
+
+
+def test_statistiques_plusieurs_tirs():
+    simulateur = Simulateur()
+    tirs = [_tir(10, 20), _tir(45, 20), _tir(30, 20)]
+    for tir in tirs:
+        simulateur.ajouter_tir(tir)
+
+    portees = [tir.portee for tir in tirs]
+    stats = simulateur.statistiques()
+    assert stats["nombre"] == 3
+    assert stats["moyenne"] == pytest.approx(sum(portees) / len(portees))
+    assert stats["minimum"] == pytest.approx(min(portees))
+    assert stats["maximum"] == pytest.approx(max(portees))
+    # Le maximum correspond au meilleur tir.
+    assert stats["maximum"] == pytest.approx(simulateur.meilleur_tir().portee)
+    assert stats["ecart_type"] > 0.0
+
+
 def test_gravite_invalide():
     with pytest.raises(ValueError):
         Simulateur(0)

@@ -106,6 +106,39 @@ def test_cible_manquee(fenetre):
     assert "manquée" in fenetre.label_resultat.text()
 
 
+def test_statistiques_sans_tir(fenetre, monkeypatch):
+    """Sans tir, la boîte de statistiques signale l'absence de données."""
+    captures = {}
+    monkeypatch.setattr(
+        QMessageBox,
+        "information",
+        lambda parent, titre, message, *a, **k: captures.update(message=message),
+    )
+    fenetre._afficher_statistiques()
+    assert "Aucun tir" in captures["message"]
+
+
+def test_statistiques_affiche_les_grandeurs(fenetre, monkeypatch):
+    """Avec des tirs, la boîte récapitule nombre, moyenne, min, max et écart-type."""
+    captures = {}
+    monkeypatch.setattr(
+        QMessageBox,
+        "information",
+        lambda parent, titre, message, *a, **k: captures.update(message=message),
+    )
+    fenetre.curseur_vitesse.setValue(100)
+    fenetre.curseur_angle.setValue(45)
+    fenetre._tirer()
+    fenetre.curseur_angle.setValue(30)
+    fenetre._tirer()
+
+    fenetre._afficher_statistiques()
+    message = captures["message"]
+    assert "Tirs : 2" in message
+    for libelle in ("moyenne", "minimale", "maximale", "Écart-type"):
+        assert libelle in message
+
+
 def test_effacer_vide_apres_confirmation(fenetre, monkeypatch):
     """Effacer supprime tous les tirs lorsque l'utilisateur confirme."""
     fenetre._tirer()

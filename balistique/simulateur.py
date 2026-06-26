@@ -6,6 +6,8 @@ opérations de comparaison de leurs performances.
 
 from __future__ import annotations
 
+import statistics
+
 from .tir import GRAVITE_TERRESTRE, Tir
 
 
@@ -43,6 +45,34 @@ class Simulateur:
         if not self.tirs:
             return None
         return max(self.tirs, key=lambda tir: tir.portee)
+
+    def statistiques(self) -> dict:
+        """Calcule des statistiques sur les portées des tirs enregistrés.
+
+        L'écart-type retourné est celui de la *population* (l'ensemble des
+        tirs constitue la totalité des données, et non un échantillon), ce qui
+        reste défini même avec un seul tir.
+
+        :returns: dictionnaire à clés ``nombre``, ``moyenne``, ``minimum``,
+            ``maximum`` et ``ecart_type``. Toutes les grandeurs valent ``0``
+            lorsqu'aucun tir n'est enregistré.
+        """
+        portees = [tir.portee for tir in self.tirs]
+        if not portees:
+            return {
+                "nombre": 0,
+                "moyenne": 0.0,
+                "minimum": 0.0,
+                "maximum": 0.0,
+                "ecart_type": 0.0,
+            }
+        return {
+            "nombre": len(portees),
+            "moyenne": statistics.fmean(portees),
+            "minimum": min(portees),
+            "maximum": max(portees),
+            "ecart_type": statistics.pstdev(portees),
+        }
 
     def vider(self) -> None:
         """Supprime tous les tirs enregistrés."""

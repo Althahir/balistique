@@ -29,6 +29,7 @@ class Simulateur {
     + ajouter_tir(tir : Tir) : void
     + comparer() : list<Tir>
     + meilleur_tir() : Tir
+    + statistiques() : dict
     + vider() : void
     + __len__() : int
 }
@@ -53,6 +54,7 @@ class InterfaceConsole {
     + saisir_tir() : Tir
     + afficher_resultats(tir : Tir) : void
     + afficher_comparaison() : void
+    + afficher_statistiques() : void
 }
 
 class FenetrePrincipale {
@@ -64,6 +66,7 @@ class FenetrePrincipale {
     - _tirer() : void
     - _maj_apercu() : void
     - _redessiner() : void
+    - _afficher_statistiques() : void
     - _sauvegarder() : void
     - _charger() : void
     - _effacer() : void

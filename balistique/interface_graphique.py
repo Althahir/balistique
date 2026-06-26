@@ -10,6 +10,7 @@ Fonctionnalités couvertes (axe « visualisation graphique » du sujet) :
 * tracé des trajectoires et aperçu en temps réel pendant le réglage ;
 * comparaison de plusieurs tirs sur un même graphique ;
 * définition d'une cible et indication d'atteinte (avec tolérance) ;
+* statistiques de portée des tirs (moyenne, min, max, écart-type) ;
 * sauvegarde / chargement des tirs (réutilise GestionnaireFichier).
 """
 
@@ -134,6 +135,7 @@ class FenetrePrincipale(QMainWindow):
         # --- Boutons de gestion ---
         ligne_boutons = QHBoxLayout()
         for libelle, action in (
+            ("Statistiques", self._afficher_statistiques),
             ("Effacer", self._effacer),
             ("Sauvegarder", self._sauvegarder),
             ("Charger", self._charger),
@@ -227,6 +229,23 @@ class FenetrePrincipale(QMainWindow):
             self.simulateur.ajouter_tir(tir)
         self._maj_table()
         self._redessiner()
+
+    def _afficher_statistiques(self) -> None:
+        """Affiche les statistiques de portée des tirs dans une boîte de dialogue."""
+        if len(self.simulateur) == 0:
+            QMessageBox.information(
+                self, "Statistiques", "Aucun tir pour calculer des statistiques."
+            )
+            return
+        stats = self.simulateur.statistiques()
+        message = (
+            f"Tirs : {stats['nombre']}\n"
+            f"Portée moyenne : {stats['moyenne']:.2f} m\n"
+            f"Portée minimale : {stats['minimum']:.2f} m\n"
+            f"Portée maximale : {stats['maximum']:.2f} m\n"
+            f"Écart-type : {stats['ecart_type']:.2f} m"
+        )
+        QMessageBox.information(self, "Statistiques (portée)", message)
 
     # ------------------------------------------------------------------ #
     #  Affichage                                                          #

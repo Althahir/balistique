@@ -28,12 +28,13 @@ class InterfaceConsole:
         actions = {
             "1": self._effectuer_tir,
             "2": self.afficher_comparaison,
-            "3": self._sauvegarder,
-            "4": self._charger,
+            "3": self.afficher_statistiques,
+            "4": self._sauvegarder,
+            "5": self._charger,
         }
         while True:
             choix = self.afficher_menu()
-            if choix == "5":
+            if choix == "6":
                 print("\nMerci d'avoir utilisé le simulateur. À bientôt !")
                 break
             action = actions.get(choix)
@@ -51,9 +52,10 @@ class InterfaceConsole:
         print("-" * LARGEUR)
         print("  1. Effectuer un tir")
         print("  2. Comparer les tirs")
-        print("  3. Sauvegarder les tirs")
-        print("  4. Charger des tirs")
-        print("  5. Quitter")
+        print("  3. Afficher les statistiques")
+        print("  4. Sauvegarder les tirs")
+        print("  5. Charger des tirs")
+        print("  6. Quitter")
         print("=" * LARGEUR)
         return input("  Votre choix : ").strip()
 
@@ -98,6 +100,20 @@ class InterfaceConsole:
                 f"{tir.hauteur_max:>9.2f}{marque}"
             )
         print()
+
+    def afficher_statistiques(self) -> None:
+        """Affiche les statistiques de portée des tirs enregistrés."""
+        if len(self.simulateur) == 0:
+            print("\n  Aucun tir pour calculer des statistiques.\n")
+            return
+
+        stats = self.simulateur.statistiques()
+        print("\n  --- Statistiques (portée) ---")
+        print(f"  Tirs              : {stats['nombre']:>8}")
+        print(f"  Portée moyenne    : {stats['moyenne']:>8.2f} m")
+        print(f"  Portée minimale   : {stats['minimum']:>8.2f} m")
+        print(f"  Portée maximale   : {stats['maximum']:>8.2f} m")
+        print(f"  Écart-type        : {stats['ecart_type']:>8.2f} m\n")
 
     # ------------------------------------------------------------------ #
     #  Méthodes internes                                                  #
