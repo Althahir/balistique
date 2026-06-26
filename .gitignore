@@ -33,3 +33,6 @@ conception/*.svg
 # ---- Sorties du simulateur (resultats generes) ----
 *.log
 resultats/
+
+# ---- Sujet du TP (document fourni, hors archive de rendu) ----
+260619_Sujet de TP_UML_et_POO.pdf

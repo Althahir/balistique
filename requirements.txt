@@ -1,5 +1,10 @@
+# Dépendances de l'application.
+# Le périmètre de base (IHM console) n'utilise que la bibliothèque standard ;
+# l'IHM graphique (python main.py --gui) ajoute les dépendances ci-dessous.
+PyQt6>=6.5
+matplotlib>=3.7
+
 # Dépendances de développement.
-# Le code applicatif (périmètre de base) n'utilise que la bibliothèque standard.
 pytest>=7.0
 black>=24.0
 flake8>=7.0

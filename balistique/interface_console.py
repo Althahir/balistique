@@ -38,7 +38,7 @@ class InterfaceConsole:
                 break
             action = actions.get(choix)
             if action is None:
-                print("\n⚠️  Choix invalide, veuillez réessayer.\n")
+                print("\nChoix invalide, veuillez réessayer.\n")
                 continue
             action()
 
@@ -91,7 +91,7 @@ class InterfaceConsole:
         print(entete)
         print("  " + "-" * (len(entete) - 2))
         for rang, tir in enumerate(classement, start=1):
-            marque = "  ← meilleur" if tir is meilleur else ""
+            marque = "  (meilleur)" if tir is meilleur else ""
             print(
                 f"  {rang:>2} | {tir.angle:>6.1f} | {tir.vitesse_initiale:>7.1f} | "
                 f"{tir.portee:>10.2f} | {tir.temps_vol:>7.2f} | "
@@ -123,14 +123,12 @@ class InterfaceConsole:
             elif fmt == "json":
                 GestionnaireFichier.sauvegarder_json(self.simulateur.tirs, chemin)
             else:
-                print("\n  ⚠️  Format inconnu (csv ou json attendu).\n")
+                print("\n  Format inconnu (csv ou json attendu).\n")
                 return
         except OSError as erreur:
-            print(f"\n  ⚠️  Erreur d'écriture : {erreur}\n")
+            print(f"\n  Erreur d'écriture : {erreur}\n")
             return
-        print(
-            f"\n  ✅ {len(self.simulateur)} tir(s) sauvegardé(s) dans « {chemin} ».\n"
-        )
+        print(f"\n  {len(self.simulateur)} tir(s) sauvegardé(s) dans « {chemin} ».\n")
 
     def _charger(self) -> None:
         """Charge des tirs depuis un fichier CSV ou JSON."""
@@ -142,14 +140,14 @@ class InterfaceConsole:
             elif fmt == "json":
                 tirs = GestionnaireFichier.charger_json(chemin)
             else:
-                print("\n  ⚠️  Format inconnu (csv ou json attendu).\n")
+                print("\n  Format inconnu (csv ou json attendu).\n")
                 return
         except (OSError, ValueError, KeyError) as erreur:
-            print(f"\n  ⚠️  Erreur de lecture : {erreur}\n")
+            print(f"\n  Erreur de lecture : {erreur}\n")
             return
         for tir in tirs:
             self.simulateur.ajouter_tir(tir)
-        print(f"\n  ✅ {len(tirs)} tir(s) chargé(s) depuis « {chemin} ».\n")
+        print(f"\n  {len(tirs)} tir(s) chargé(s) depuis « {chemin} ».\n")
 
     @staticmethod
     def _saisir_float(

@@ -90,7 +90,7 @@ class Tir:
         """Représentation lisible, destinée à l'affichage utilisateur."""
         return (
             f"Tir(angle={self.angle:.1f}°, v0={self.vitesse_initiale:.1f} m/s) "
-            f"→ portée={self.portee:.2f} m, "
+            f"-> portée={self.portee:.2f} m, "
             f"temps={self.temps_vol:.2f} s, "
             f"hauteur max={self.hauteur_max:.2f} m"
         )

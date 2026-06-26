@@ -1,0 +1,50 @@
+------------------------------------------------
+PROCEDURE D UTILISATION :
+------------------------------------------------
+Lancer le simulateur en ligne de commande :
+python main.py
+
+Lancer le simulateur avec interface graphique :
+python main.py --gui
+
+Effectuer les tests de verification :
+python -m pytest -q  
+
+Tests de verification en mode verbeux :
+python -m pytest -v 
+
+
+------------------------------------------------
+Note — Origine des formules physiques utilisées
+------------------------------------------------
+
+Le sujet du TP demande de calculer la portée, le temps de vol et la
+hauteur maximale d'un projectile, et mentionne l'usage de « formules
+physiques simples », mais ne fournit pas ces formules.
+
+Après recherche, les hypothèses retenues sont :
+
+  - tir dans le vide : pas de résistance de l'air ;
+  - gravité constante g = 9.81 m/s² ;
+  - départ et arrivée à la même altitude (sol plat).
+
+Notations :
+  - v     : vitesse initiale (m/s)
+  - theta : angle de tir par rapport à l'horizontale (degrés)
+  - g     : accélération de la pesanteur = 9.81 m/s²
+
+Formules utilisées :
+  - Portée        : R = v² · sin(2·theta) / g
+  - Temps de vol  : T = 2·v · sin(theta) / g
+  - Hauteur max   : H = v² · sin(theta)² / (2·g)
+
+Ces formules correspondent aux calculs fait dans balistique/tir.py.
+
+Sources consultées :
+  - Wikipédia — Balistique :
+    https://fr.wikipedia.org/wiki/Balistique
+  - Wikipédia — Portée (balistique) :
+    https://fr.wikipedia.org/wiki/Port%C3%A9e_(balistique)
+  - Wikipédia (en) — Projectile motion (range, time of flight, max height) :
+    https://en.wikipedia.org/wiki/Projectile_motion
+
