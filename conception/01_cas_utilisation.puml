@@ -1,7 +1,7 @@
 @startuml cas_utilisation
 ' ====================================================================
 '  Axe FONCTIONNEL - Diagramme de cas d'utilisation
-'  Simulateur balistique (perimetre "base")
+'  Simulateur balistique (base + interface graphique)
 ' ====================================================================
 
 left to right direction
@@ -19,21 +19,35 @@ rectangle "Simulateur balistique" {
     usecase "Charger des tirs" as UC_Charger
     usecase "Calculer la trajectoire" as UC_Calculer
 
+    usecase "Visualiser les trajectoires" as UC_Visu
+    usecase "Definir une cible" as UC_Cible
+
     User --> UC_Tir
     User --> UC_Consulter
     User --> UC_Comparer
     User --> UC_Sauver
     User --> UC_Charger
+    User --> UC_Visu
+    User --> UC_Cible
 
     UC_Tir ..> UC_Calculer : <<include>>
     UC_Tir ..> UC_Consulter : <<include>>
-}
 
-note bottom of UC_Calculer
-  Portee, temps de vol et hauteur max
-  R = v^2 * sin(2*angle) / g
-  T = 2 * v * sin(angle) / g
-  H = v^2 * sin(angle)^2 / (2*g)
-end note
+    UC_Visu ..> UC_Calculer : <<include>>
+    UC_Cible ..> UC_Visu : <<extend>>
+
+    note bottom of UC_Calculer
+      Portee, temps de vol et hauteur max
+      R = v^2 * sin(2*angle) / g
+      T = 2 * v * sin(angle) / g
+      H = v^2 * sin(angle)^2 / (2*g)
+    end note
+
+    note bottom of UC_Visu
+      Disponible dans l'interface graphique :
+      trace et comparaison des trajectoires,
+      cible avec indication d'atteinte.
+    end note
+}
 
 @enduml

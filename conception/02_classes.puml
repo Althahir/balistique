@@ -1,7 +1,7 @@
 @startuml classes
 ' ====================================================================
 '  Axe STATIQUE - Diagramme de classes
-'  Simulateur balistique (perimetre "base")
+'  Simulateur balistique (base + interface graphique)
 ' ====================================================================
 
 skinparam classAttributeIconSize 0
@@ -30,6 +30,7 @@ class Simulateur {
     + comparer() : list<Tir>
     + meilleur_tir() : Tir
     + vider() : void
+    + __len__() : int
 }
 
 class GestionnaireFichier {
@@ -37,6 +38,10 @@ class GestionnaireFichier {
     + {static} sauvegarder_json(tirs : list<Tir>, chemin : str) : void
     + {static} charger_csv(chemin : str) : list<Tir>
     + {static} charger_json(chemin : str) : list<Tir>
+}
+
+class trajectoire <<module>> {
+    + {static} points_trajectoire(tir : Tir, gravite : float,\n            nombre_points : int) : list<(float, float)>
 }
 
 class InterfaceConsole {
@@ -50,10 +55,43 @@ class InterfaceConsole {
     + afficher_comparaison() : void
 }
 
+class FenetrePrincipale {
+    - simulateur : Simulateur
+    --
+    + __init__(simulateur : Simulateur)
+    + {static} lancer(simulateur : Simulateur) : void
+    .. interactions ..
+    - _tirer() : void
+    - _maj_apercu() : void
+    - _redessiner() : void
+    - _sauvegarder() : void
+    - _charger() : void
+    - _effacer() : void
+}
+
+' Classe externe (bibliotheque PyQt6)
+class QMainWindow <<PyQt6>>
+
 ' --- Relations ---
+QMainWindow <|-- FenetrePrincipale
+
 Simulateur "1" o-- "0..*" Tir : contient >
+
 InterfaceConsole "1" *-- "1" Simulateur : pilote >
 InterfaceConsole ..> GestionnaireFichier : utilise >
+
+FenetrePrincipale "1" *-- "1" Simulateur : pilote >
+FenetrePrincipale ..> GestionnaireFichier : utilise >
+FenetrePrincipale ..> trajectoire : trace >
+
+trajectoire ..> Tir : lit >
 GestionnaireFichier ..> Tir : cree / serialise >
+
+note bottom of FenetrePrincipale
+  IHM graphique (PyQt6 + matplotlib) :
+  curseurs angle/vitesse avec apercu en
+  temps reel, comparaison des trajectoires,
+  cible et indication d'atteinte.
+end note
 
 @enduml

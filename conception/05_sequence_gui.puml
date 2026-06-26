@@ -1,0 +1,57 @@
+@startuml sequence_gui
+' ====================================================================
+'  Axe DYNAMIQUE - Diagramme de sequence
+'  Scenario : "Effectuer un tir via l'interface graphique"
+' ====================================================================
+
+actor Utilisateur as U
+participant "fen : FenetrePrincipale" as FEN
+participant "traj : trajectoire" as TRAJ
+participant "sim : Simulateur" as SIM
+participant "tir : Tir" as TIR
+
+== Apercu en temps reel ==
+
+U -> FEN : deplace un curseur (angle / vitesse)
+activate FEN
+FEN -> FEN : _maj_apercu()
+FEN -> FEN : _redessiner()
+FEN -> TIR : new Tir(angle, vitesse) + calculer(g)
+activate TIR
+TIR --> FEN : tir (apercu)
+deactivate TIR
+FEN -> TRAJ : points_trajectoire(tir, g)
+activate TRAJ
+TRAJ --> FEN : points (x, y)
+deactivate TRAJ
+FEN -> U : trace l'apercu + verdict cible
+deactivate FEN
+
+== Enregistrement du tir ==
+
+U -> FEN : clique "Tirer"
+activate FEN
+FEN -> TIR : new Tir(angle, vitesse)
+activate TIR
+TIR --> FEN : tir
+deactivate TIR
+FEN -> TIR : calculer(gravite)
+activate TIR
+TIR --> FEN : (resultats calcules)
+deactivate TIR
+FEN -> SIM : ajouter_tir(tir)
+activate SIM
+SIM --> FEN : ok
+deactivate SIM
+FEN -> SIM : meilleur_tir()
+activate SIM
+SIM --> FEN : meilleur
+deactivate SIM
+FEN -> TRAJ : points_trajectoire(tir, g) pour chaque tir
+activate TRAJ
+TRAJ --> FEN : points (x, y)
+deactivate TRAJ
+FEN -> U : met a jour le graphe + le tableau
+deactivate FEN
+
+@enduml
